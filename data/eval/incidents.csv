@@ -1,0 +1,21 @@
+description,category,priority
+The VPN drops every few minutes and I am blocked,Network issues,High
+Office wifi is very slow on the third floor,Network issues,Medium
+DNS is not resolving internal hostnames,Network issues,Medium
+I am locked out of my account and have a deadline,IAM and access management,High
+How do I set up MFA on a new phone,IAM and access management,Low
+Need permission to view the finance dashboard,IAM and access management,Medium
+Please install Docker Desktop on my machine,Software issues,Medium
+Excel closes whenever I open a large sheet,Software issues,Low
+My software licence expired this morning,Software issues,Medium
+Production database query is timing out for everyone,Database issues,Critical
+Postgres connection pool is exhausted,Database issues,Medium
+I cannot connect to the reporting db,Database issues,Medium
+My laptop battery drains in an hour,Hardware issues,Medium
+The external monitor stays black,Hardware issues,Medium
+Printer on floor two is jammed,Hardware issues,Medium
+The payroll portal is down for all users,Application outages,Critical
+Checkout service is returning 503 errors,Application outages,Medium
+The intranet crashed and nobody can open it,Application outages,High
+Where can I find the documentation on leave tools,General IT support,Low
+Can someone help me book a meeting room projector,Hardware issues,Low

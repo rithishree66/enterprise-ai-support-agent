@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: easoa
+      POSTGRES_DB: easoa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U easoa"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      # use only letters and digits in POSTGRES_PASSWORD, it goes inside this URL
+      DATABASE_URL: postgresql+psycopg://easoa:${POSTGRES_PASSWORD}@db:5432/easoa
+      CHROMA_DIR: /data/chroma
+    volumes: [appdata:/data]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 12
+
+  frontend:
+    build: .
+    command: streamlit run frontend/app.py --server.address 0.0.0.0 --server.headless true
+    environment:
+      API_URL: http://backend:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      backend: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  appdata:

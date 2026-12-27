@@ -1,0 +1,4 @@
+problem,solution
+Database connection timeout,"Check that VPN is connected, then verify the host and port 5432 and that your IP is allowed."
+Database authentication failed,"Confirm the database username and rotate the password through the vault. Never share it in chat."
+Too many database connections,"Close idle sessions and check the connection pool limit with the DBA team."

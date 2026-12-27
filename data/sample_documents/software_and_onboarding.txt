@@ -1,0 +1,7 @@
+Software installation and onboarding (Acme Corp, synthetic)
+
+Install approved software from the Company Portal application. Unlisted software needs a ticket with the licence details.
+
+Onboarding: HR raises a request five working days before joining. IT prepares the laptop, email account and MFA enrolment.
+
+Offboarding: on the last working day accounts are disabled, access is revoked and the laptop is collected. An administrator must approve each step.
